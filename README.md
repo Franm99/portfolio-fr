@@ -35,6 +35,7 @@ src/
 │       ├── blog/             # Listado + detalle de cada post
 │       ├── about.astro       # Sobre mí / CV
 │       └── rss.xml.ts        # RSS por idioma
+├── data/cv.ts                # Contenido de "Sobre mí" (sale del CV)
 ├── site.ts                   # Enlaces sociales
 └── styles/global.css         # Tailwind + tema
 ```

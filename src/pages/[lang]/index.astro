@@ -13,10 +13,16 @@ const t = useTranslations(lang);
 const featured = (await getProjects(lang)).filter((p) => p.data.featured).slice(0, 3);
 const posts = (await getPosts(lang)).slice(0, 3);
 
-// TODO(Fran): revisar el texto de presentación con el CV como fuente de verdad.
+// Resumen del perfil del CV.
 const intro = {
-  es: 'Backend Software Engineer. Python, APIs, bases de datos y CI/CD. Aprendiendo Rust.',
-  en: 'Backend Software Engineer. Python, APIs, databases and CI/CD. Learning Rust.',
+  es: [
+    'Ingeniero de software especializado en backend, con 5 años de experiencia en Python: APIs, bases de datos, extracción de datos con IA, ingeniería de datos y automatización de pruebas.',
+    'Ahora trabajo en ITAM Solutions, donde monté desde cero el departamento de desarrollo junto a una compañera y gestiono la mayor parte de su infraestructura en Azure. Estoy aprendiendo Rust.',
+  ],
+  en: [
+    'Backend-focused Software Engineer with 5 years of Python across APIs, databases, AI-powered data extraction, data engineering and test automation.',
+    "I currently work at ITAM Solutions, where I co-built the software development department from scratch with a colleague and run most of its Azure infrastructure. I'm learning Rust.",
+  ],
 }[lang];
 ---
 
@@ -25,7 +31,7 @@ const intro = {
     <p class="font-mono text-sm text-accent">$ whoami</p>
     <h1 class="mt-2 text-4xl font-bold tracking-tight">Francisco Moreno</h1>
     <p class="mt-1 text-lg text-zinc-500">{t('site.role')}</p>
-    <p class="mt-6 max-w-prose">{intro}</p>
+    {intro.map((p) => <p class="mt-4 max-w-prose">{p}</p>)}
     <ul class="mt-6 flex flex-wrap gap-4 text-sm">
       {SOCIAL.map(({ label, href }) => <li><a href={href} class="underline decoration-zinc-400 underline-offset-4 hover:text-accent">{label}</a></li>)}
     </ul>
