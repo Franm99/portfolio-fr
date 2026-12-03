@@ -23,7 +23,7 @@ const blog = defineCollection({
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     summary: z.string(),
     category: z.enum(['work', 'side', 'research']),
@@ -33,6 +33,8 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
     translationKey: z.string().optional(),
+    image: image().optional(),
+    imageAlt: z.string().optional(),
     links: z
       .array(z.object({ label: z.string(), url: z.url() }))
       .default([]),

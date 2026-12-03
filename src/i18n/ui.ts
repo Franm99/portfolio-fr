@@ -8,6 +8,9 @@ export const ui = {
   es: {
     'site.title': 'Francisco Moreno',
     'site.role': 'Backend Software Engineer',
+    'home.greeting': '¡Hola!<br>Soy <span class="highlight">Francisco Moreno</span>',
+    'home.about': 'Sobre mí',
+    'home.more': 'Más sobre mí',
     'site.description': 'Portfolio y blog de Francisco Moreno, Backend Software Engineer.',
     'nav.home': 'Inicio',
     'nav.projects': 'Proyectos',
@@ -39,6 +42,9 @@ export const ui = {
   en: {
     'site.title': 'Francisco Moreno',
     'site.role': 'Backend Software Engineer',
+    'home.greeting': 'Hello there!<br>I am <span class="highlight">Francisco Moreno</span>',
+    'home.about': 'About me',
+    'home.more': 'More about me',
     'site.description': 'Portfolio and blog of Francisco Moreno, Backend Software Engineer.',
     'nav.home': 'Home',
     'nav.projects': 'Projects',

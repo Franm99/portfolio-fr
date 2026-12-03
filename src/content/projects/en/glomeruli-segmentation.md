@@ -5,6 +5,8 @@ category: research
 stack: ['Python', 'Keras', 'OpenCV', 'U-Net']
 order: 21
 translationKey: glomeruli-segmentation
+image: '../../../assets/projects/glomeruli.png'
+imageAlt: 'Renal biopsy with the segmented glomeruli highlighted'
 links:
   - label: 'GitHub'
     url: 'https://github.com/Franm99/glomeruli-segmentation-keras'

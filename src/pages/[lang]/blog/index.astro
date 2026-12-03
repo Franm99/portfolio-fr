@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/Section.astro';
 import PostList from '@/components/PostList.astro';
 import { getPosts } from '@/content/helpers';
 import { langStaticPaths, useTranslations } from '@/i18n/utils';
@@ -12,6 +13,8 @@ const posts = await getPosts(lang);
 ---
 
 <BaseLayout title={t('blog.title')}>
-  <h1 class="mb-10 text-3xl font-bold">{t('blog.title')}</h1>
-  <PostList posts={posts} lang={lang} />
+  <Section tone="bg" width="narrow" class="min-h-[70vh] pt-32 sm:pt-40">
+    <h1 class="mb-12 text-4xl font-black sm:text-5xl">{t('blog.title')}</h1>
+    <PostList posts={posts} lang={lang} tone="surface" />
+  </Section>
 </BaseLayout>

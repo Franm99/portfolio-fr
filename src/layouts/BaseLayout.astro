@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import ScrollTop from '@/components/ScrollTop.astro';
 import { getLangFromUrl, useTranslations, switchLangPath } from '@/i18n/utils';
 import { langs } from '@/i18n/ui';
 
@@ -39,12 +40,13 @@ const altHref = (l: (typeof langs)[number]) =>
     <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
     <meta name="generator" content={Astro.generator} />
   </head>
-  <body class="flex min-h-screen flex-col">
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-2">{t('nav.skip')}</a>
+  <body id="top" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[60] focus:bg-surface focus:p-2">{t('nav.skip')}</a>
     <Header alternates={alternates} />
-    <main id="main" class="mx-auto w-full max-w-3xl flex-1 px-5 py-12">
+    <main id="main" class="flex-1">
       <slot />
     </main>
     <Footer />
+    <ScrollTop />
   </body>
 </html>

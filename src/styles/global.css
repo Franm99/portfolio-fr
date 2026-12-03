@@ -1,18 +1,67 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
-/* Paleta sobria: neutros + un acento. Modo oscuro según el sistema. */
+@import '@fontsource/lato/400.css';
+@import '@fontsource/lato/700.css';
+@import '@fontsource/lato/400-italic.css';
+@import '@fontsource-variable/montserrat';
+@import '@fontsource-variable/inconsolata';
+
+/* Paleta del portfolio anterior: azul marino + azul de acento sobre neutros. */
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'JetBrains Mono', 'Cascadia Code', Menlo, Consolas, monospace;
-  --color-accent: oklch(0.62 0.14 165);
+  --font-sans: 'Lato', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Montserrat Variable', 'Lato', ui-sans-serif, sans-serif;
+  --font-mono: 'Inconsolata Variable', ui-monospace, monospace;
+
+  --color-primary: #1e2a38;
+  --color-accent: #4a90e2;
+  --color-accent-soft: #4a91e269;
+  --color-bg: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-ink: #333333;
+  --color-muted: #a0a0a0;
+
+  --shadow-tile: 5px 5px 5px rgba(0, 0, 0, 0.1), -5px -5px 5px rgba(0, 0, 0, 0.1);
+  --shadow-soft: 2px 2px 2px rgba(0, 0, 0, 0.1), -2px -2px 2px rgba(0, 0, 0, 0.1);
 }
 
 @layer base {
   html {
-    @apply scroll-smooth bg-white text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-200;
+    @apply scroll-smooth bg-bg font-sans text-ink antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@layer components {
+  /* Subrayado tipo rotulador del nombre */
+  .highlight {
+    @apply relative z-0;
+  }
+  .highlight::after {
+    content: '';
+    @apply absolute -left-[1%] bottom-0 -z-10 h-[40%] w-[102%] bg-accent-soft;
+  }
+  /* <Backend Software Engineer /> */
+  .tag::before {
+    content: '<';
+    @apply mr-2.5 text-accent;
+  }
+  .tag::after {
+    content: '/>';
+    @apply ml-2.5 text-accent;
+  }
+  .link-visible {
+    @apply border-b-4 border-transparent font-semibold text-accent transition-colors hover:border-accent;
+  }
+  .chip {
+    @apply rounded-[5px] border border-accent px-2.5 py-1 text-sm font-bold text-ink;
+  }
+  .chip-dark {
+    @apply bg-primary px-2.5 py-0.5 font-mono text-base text-white transition-colors hover:bg-primary/60;
   }
 }

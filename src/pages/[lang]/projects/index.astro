@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/Section.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import { getProjects } from '@/content/helpers';
 import { langStaticPaths, useTranslations } from '@/i18n/utils';
@@ -10,23 +11,22 @@ const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
 const projects = await getProjects(lang);
 const sections = [
-  { key: 'work', title: t('projects.work') },
-  { key: 'side', title: t('projects.side') },
-  { key: 'research', title: t('projects.research') },
+  { key: 'work', title: t('projects.work'), tone: 'surface' },
+  { key: 'side', title: t('projects.side'), tone: 'bg' },
+  { key: 'research', title: t('projects.research'), tone: 'surface' },
 ] as const;
 ---
 
 <BaseLayout title={t('projects.title')}>
-  <h1 class="mb-10 text-3xl font-bold">{t('projects.title')}</h1>
-  {sections.map(({ key, title }) => {
+  <h1 class="sr-only">{t('projects.title')}</h1>
+  {sections.map(({ key, title, tone }, i) => {
     const items = projects.filter((p) => p.data.category === key);
     return (
-      <section class="mb-12">
-        <h2 class="mb-4 text-xl font-semibold">{title}</h2>
+      <Section id={key} title={title} tone={tone} class={i === 0 ? 'pt-32 sm:pt-40' : ''}>
         {items.length ? (
-          <div class="grid gap-4">{items.map((p) => <ProjectCard project={p} lang={lang} />)}</div>
-        ) : <p class="text-zinc-500">{t('empty.soon')}</p>}
-      </section>
+          <div class="grid gap-10">{items.map((p) => <ProjectCard project={p} lang={lang} tone={tone === 'surface' ? 'bg' : 'surface'} />)}</div>
+        ) : <p class="text-lg text-muted">{t('empty.soon')}</p>}
+      </Section>
     );
   })}
 </BaseLayout>

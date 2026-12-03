@@ -1,6 +1,7 @@
 ---
 import { getLangFromUrl, useTranslations, localePath, switchLangPath } from '@/i18n/utils';
 import { languages, langs, type Lang } from '@/i18n/ui';
+import MenuIcon from '@/assets/icons/menu-white.svg';
 
 interface Props {
   alternates?: Partial<Record<Lang, string>>;
@@ -11,27 +12,40 @@ const t = useTranslations(lang);
 const other = langs.find((l) => l !== lang)!;
 const otherHref = alternates[other] ?? switchLangPath(Astro.url, other);
 
+const home = localePath(lang);
 const nav = [
+  { href: home, label: t('nav.home'), exact: true },
   { href: localePath(lang, 'projects/'), label: t('nav.projects') },
   { href: localePath(lang, 'blog/'), label: t('nav.blog') },
   { href: localePath(lang, 'about/'), label: t('nav.about') },
 ];
 const current = Astro.url.pathname;
+const isActive = (href: string, exact = false) => (exact ? current === href : current.startsWith(href));
 ---
 
-<header class="border-b border-zinc-200 dark:border-zinc-800">
-  <nav class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-5 py-4">
-    <a href={localePath(lang)} class="font-mono text-sm font-semibold tracking-tight">
-      <span class="text-accent">~/</span>fran-moreno
-    </a>
-    <ul class="flex items-center gap-5 text-sm">
+<header class="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-0 sm:top-6 sm:px-4">
+  <nav
+    class="pointer-events-auto w-full bg-accent shadow-[var(--shadow-soft)] sm:w-auto sm:min-w-[32rem] sm:rounded-[2.5rem]"
+    aria-label="Main"
+  >
+    <div class="flex items-center justify-between px-5 py-3 sm:hidden">
+      <a href={home} class="font-display font-bold text-white">Fran Moreno</a>
+      <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list" class="p-1">
+        <MenuIcon width={28} height={28} aria-hidden="true" />
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+    <ul
+      id="nav-list"
+      class="hidden flex-col gap-1 px-5 pb-4 text-lg sm:flex sm:flex-row sm:items-center sm:justify-evenly sm:gap-6 sm:px-8 sm:py-3 sm:text-xl"
+    >
       {
-        nav.map(({ href, label }) => (
+        nav.map(({ href, label, exact }) => (
           <li>
             <a
               href={href}
-              aria-current={current.startsWith(href) ? 'page' : undefined}
-              class="hover:text-accent aria-[current=page]:text-accent"
+              aria-current={isActive(href, exact) ? 'page' : undefined}
+              class="block py-1 font-display font-semibold text-primary transition-colors hover:text-bg aria-[current=page]:text-white"
             >
               {label}
             </a>
@@ -44,7 +58,7 @@ const current = Astro.url.pathname;
           hreflang={other}
           lang={other}
           title={`${t('lang.switch')}: ${languages[other]}`}
-          class="rounded border border-zinc-300 px-2 py-0.5 font-mono text-xs uppercase hover:border-accent dark:border-zinc-700"
+          class="inline-block rounded-full bg-primary px-3 py-0.5 font-mono text-sm uppercase text-white transition-colors hover:bg-primary/70"
         >
           {other}
         </a>
@@ -52,3 +66,14 @@ const current = Astro.url.pathname;
     </ul>
   </nav>
 </header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const list = document.getElementById('nav-list');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    list?.classList.toggle('hidden', open);
+    list?.classList.toggle('flex', !open);
+  });
+</script>

@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import photo from '@/assets/fran-moreno.jpg';
+import ScrollDown from '@/assets/icons/scroll-down.svg';
+import { SOCIAL } from '@/site';
+
+interface Props {
+  greeting: string;
+  role: string;
+  next: string;
+}
+const { greeting, role, next } = Astro.props;
+
+// Los iconos orbitan alrededor de la foto, como en el portfolio anterior.
+const orbit = [15, 45, -15, -45];
+---
+
+<section id="top" class="relative flex min-h-svh flex-col items-center justify-center bg-surface px-5 pb-28 pt-24">
+  <div class="flex flex-col items-center gap-16 lg:flex-row lg:gap-24">
+    <div class="relative h-[200px] w-[200px] shrink-0 lg:ml-24">
+      <Image
+        src={photo}
+        alt="Francisco Moreno"
+        width={400}
+        height={400}
+        fit="cover"
+        loading="eager"
+        fetchpriority="high"
+        class="absolute inset-0 aspect-square h-full w-full rounded-full border-[10px] border-accent object-cover"
+      />
+      {SOCIAL.map(({ label, href, icon: Icon }, i) => (
+        <a
+          href={href}
+          title={label}
+          rel="me noopener"
+          target={href.startsWith('mailto:') ? undefined : '_blank'}
+          style={`--a:${orbit[i]}deg`}
+          class:list={[
+            'orbit absolute left-1/2 top-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-ink shadow-[var(--shadow-soft)] transition-colors hover:bg-muted',
+            i >= 2 && 'orbit-right',
+          ]}
+        >
+          <Icon width={30} height={30} aria-hidden="true" />
+          <span class="sr-only">{label}</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="text-center lg:text-left">
+      <h1 class="font-display text-4xl font-black leading-tight text-ink sm:text-6xl">
+        <Fragment set:html={greeting} />
+      </h1>
+      <p class="tag mt-6 font-mono text-2xl text-muted sm:text-4xl">{role}</p>
+      <slot />
+    </div>
+  </div>
+
+  <a href={next} class="absolute bottom-10 transition-transform hover:scale-110" aria-label="↓">
+    <ScrollDown width={48} height={48} aria-hidden="true" />
+  </a>
+</section>
+
+<style>
+  /* Dos iconos a cada lado de la foto */
+  .orbit {
+    transform: translate(-50%, -50%) rotate(var(--a)) translateX(-265%) rotate(calc(-1 * var(--a)));
+  }
+  .orbit-right {
+    transform: translate(-50%, -50%) rotate(var(--a)) translateX(265%) rotate(calc(-1 * var(--a)));
+  }
+  /* En pantallas grandes, los cuatro a la izquierda: el texto queda a la derecha */
+  @media (min-width: 1024px) {
+    .orbit-right {
+      transform: translate(-50%, -50%) rotate(var(--a)) translateX(-265%) rotate(calc(-1 * var(--a)));
+    }
+  }
+</style>

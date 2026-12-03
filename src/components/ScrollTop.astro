@@ -1,0 +1,23 @@
+---
+import ArrowUp from '@/assets/icons/arrow-up-light.svg';
+---
+
+<a
+  href="#top"
+  id="scroll-top"
+  class="fixed bottom-8 right-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-accent-soft transition-colors hover:bg-accent"
+  aria-label="↑"
+>
+  <ArrowUp width={32} height={32} aria-hidden="true" />
+</a>
+
+<script>
+  const btn = document.getElementById('scroll-top');
+  const onScroll = () => {
+    const show = window.scrollY > 400;
+    btn?.classList.toggle('hidden', !show);
+    btn?.classList.toggle('flex', show);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>

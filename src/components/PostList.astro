@@ -4,26 +4,32 @@ import { entrySlug } from '@/content/helpers';
 import { localePath, formatDate, useTranslations } from '@/i18n/utils';
 import type { Lang } from '@/i18n/ui';
 
-interface Props { posts: CollectionEntry<'blog'>[]; lang: Lang }
-const { posts, lang } = Astro.props;
+interface Props { posts: CollectionEntry<'blog'>[]; lang: Lang; tone?: 'surface' | 'bg' }
+const { posts, lang, tone = 'surface' } = Astro.props;
 const t = useTranslations(lang);
 ---
 
 {posts.length === 0 ? (
-  <p class="text-zinc-500">{t('blog.empty')}</p>
+  <p class="text-lg text-muted">{t('blog.empty')}</p>
 ) : (
-  <ul class="space-y-5">
+  <ul class="grid gap-6">
     {posts.map((post) => (
       <li>
-        <a href={localePath(lang, `blog/${entrySlug(post.id)}/`)} class="group block">
-          <time datetime={post.data.pubDate.toISOString()} class="font-mono text-xs text-zinc-500">
+        <a
+          href={localePath(lang, `blog/${entrySlug(post.id)}/`)}
+          class:list={['group block rounded-[20px] p-6 shadow-[var(--shadow-soft)] transition-shadow hover:shadow-[var(--shadow-tile)] sm:p-8', tone === 'surface' ? 'bg-surface' : 'bg-bg']}
+        >
+          <time datetime={post.data.pubDate.toISOString()} class="font-mono text-muted">
             {formatDate(post.data.pubDate, lang)}
           </time>
-          <h3 class="font-semibold group-hover:text-accent">
+          <h3 class="mt-1 text-2xl font-extrabold group-hover:text-accent">
             {post.data.title}
-            {post.data.draft && <span class="ml-2 rounded bg-amber-100 px-1.5 text-xs text-amber-800">draft</span>}
+            {post.data.draft && <span class="ml-2 rounded bg-amber-100 px-1.5 align-middle text-xs text-amber-800">draft</span>}
           </h3>
-          <p class="text-sm text-zinc-600 dark:text-zinc-400">{post.data.description}</p>
+          <p class="mt-2 text-lg">{post.data.description}</p>
+          {post.data.tags.length > 0 && (
+            <ul class="mt-4 flex flex-wrap gap-2">{post.data.tags.map((tag) => <li class="chip-dark text-sm">#{tag}</li>)}</ul>
+          )}
         </a>
       </li>
     ))}

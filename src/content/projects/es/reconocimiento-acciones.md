@@ -6,6 +6,8 @@ period: 'Trabajo fin de máster · Universitat Jaume I'
 stack: ['Python', 'PyTorch', 'OpenCV', 'CNN-LSTM']
 order: 20
 translationKey: action-recognition
+image: '../../../assets/projects/action-recognition.png'
+imageAlt: 'Matriz de confusión del modelo en validación con vídeos completos'
 links:
   - label: 'Publicación (Springer)'
     url: 'https://link.springer.com/chapter/10.1007/978-3-031-04881-4_32'

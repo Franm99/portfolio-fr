@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/Section.astro';
 import { langStaticPaths, useTranslations } from '@/i18n/utils';
 import type { Lang } from '@/i18n/ui';
 import { cv } from '@/data/cv';
@@ -8,72 +9,83 @@ export const getStaticPaths = langStaticPaths;
 const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
 const c = cv[lang];
-const h2 = 'mb-4 mt-12 text-xl font-semibold';
+
+// "Python, SQL; C++ (básico)" -> ["Python", "SQL", "C++ (básico)"], sin cortar dentro de paréntesis
+const splitItems = (s: string) => s.split(/[,;]\s*(?![^()]*\))/).map((x) => x.trim()).filter(Boolean);
 ---
 
 <BaseLayout title={t('about.title')} description={c.profile[0]}>
-  <h1 class="mb-8 text-3xl font-bold">{t('about.title')}</h1>
+  <Section tone="surface" width="narrow" class="pt-32 sm:pt-40">
+    <h1 class="mb-10 text-4xl font-black sm:text-5xl"><span class="highlight">{t('about.title')}</span></h1>
+    {c.profile.map((p) => <p class="mb-5 text-lg leading-relaxed">{p}</p>)}
 
-  <section>
-    <h2 class="sr-only">{c.headings.profile}</h2>
-    {c.profile.map((p) => <p class="mb-4 max-w-prose">{p}</p>)}
-  </section>
+    <div class="relative mt-14 border-[10px] border-accent-soft p-6 sm:p-8">
+      <span class="absolute -left-[25px] -top-[25px] h-16 w-16 border-l-[10px] border-t-[10px] border-accent" aria-hidden="true"></span>
+      <span class="absolute -bottom-[25px] -right-[25px] h-16 w-16 border-b-[10px] border-r-[10px] border-accent" aria-hidden="true"></span>
+      <h2 class="mb-4 text-2xl font-extrabold">{c.headings.lookingFor}</h2>
+      <ul class="space-y-2 text-lg">
+        {c.lookingFor.map((i) => <li class="before:mr-2 before:font-mono before:text-accent before:content-['>']">{i}</li>)}
+      </ul>
+    </div>
+  </Section>
 
-  <section>
-    <h2 class={h2}>{c.headings.lookingFor}</h2>
-    <ul class="list-disc space-y-1 pl-5">{c.lookingFor.map((i) => <li>{i}</li>)}</ul>
-  </section>
-
-  <section>
-    <h2 class={h2}>{c.headings.experience}</h2>
-    <ol class="space-y-8 border-l border-zinc-200 pl-5 dark:border-zinc-800">
+  <Section title={c.headings.experience} tone="bg" width="narrow">
+    <ol class="space-y-12 border-l-4 border-accent-soft pl-8">
       {c.experience.map((job) => (
-        <li>
-          <h3 class="font-semibold">{job.role} <span class="font-normal text-zinc-500">· {job.company}</span></h3>
-          <p class="font-mono text-xs text-zinc-500">{job.period}{job.place && ` · ${job.place}`}</p>
-          <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-zinc-700 dark:text-zinc-300">
+        <li class="relative">
+          <span class="absolute -left-[42px] top-2 h-5 w-5 rounded-full border-4 border-accent bg-bg" aria-hidden="true"></span>
+          <h3 class="text-2xl font-extrabold">{job.role}</h3>
+          <p class="text-lg font-semibold text-accent">{job.company}</p>
+          <p class="font-mono text-muted">{job.period}{job.place && ` · ${job.place}`}</p>
+          <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed marker:text-accent">
             {job.bullets.map((b) => <li>{b}</li>)}
           </ul>
         </li>
       ))}
     </ol>
-  </section>
+  </Section>
 
-  <section>
-    <h2 class={h2}>{c.headings.skills}</h2>
-    <dl class="grid gap-3 text-sm sm:grid-cols-[10rem_1fr]">
+  <Section title={c.headings.skills} tone="surface">
+    <div class="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
       {c.skills.map((s) => (
-        <>
-          <dt class="font-semibold">{s.group}</dt>
-          <dd class="text-zinc-700 dark:text-zinc-300">{s.items}</dd>
-        </>
+        <div class="relative rounded-[10px] px-4 pb-5 pt-8 shadow-[var(--shadow-soft)]">
+          <h3 class="absolute -top-5 left-3 rounded-[10px] bg-accent-soft px-3 py-1 text-xl font-bold">{s.group}</h3>
+          <ul class="flex flex-wrap gap-2">
+            {splitItems(s.items).map((item) => <li class="chip-dark">{item}</li>)}
+          </ul>
+        </div>
       ))}
-    </dl>
-  </section>
+    </div>
+  </Section>
 
-  <section>
-    <h2 class={h2}>{c.headings.education}</h2>
-    <ul class="space-y-2 text-sm">
-      {c.education.map((e) => (
-        <li><span class="font-semibold">{e.title}</span> · {e.school} <span class="font-mono text-xs text-zinc-500">{e.period}</span></li>
-      ))}
-    </ul>
-  </section>
-
-  <section>
-    <h2 class={h2}>{c.headings.publications}</h2>
-    <ul class="space-y-2 text-sm">
-      {c.publications.map((p) => (
-        <li>
-          {p.url ? <a href={p.url} class="italic underline hover:text-accent">{p.title}</a> : <span class="italic">{p.title}</span>}
-          <span class="text-zinc-500"> · {p.venue}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section>
-    <h2 class={h2}>{c.headings.languages}</h2>
-    <p class="text-sm">{c.languages}</p>
-  </section>
+  <Section tone="bg" width="narrow">
+    <div class="grid gap-14">
+      <div>
+        <h2 class="mb-6 text-3xl font-black">{c.headings.education}</h2>
+        <ul class="space-y-4 text-lg">
+          {c.education.map((e) => (
+            <li>
+              <p class="font-bold">{e.title}</p>
+              <p>{e.school} <span class="font-mono text-muted">· {e.period}</span></p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="mb-6 text-3xl font-black">{c.headings.publications}</h2>
+        <ul class="space-y-4 text-lg">
+          {c.publications.map((p) => (
+            <li>
+              {p.url ? <a href={p.url} class="link-visible italic" target="_blank" rel="noopener">{p.title}</a> : <span class="italic">{p.title}</span>}
+              <span class="font-mono text-muted"> · {p.venue}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="mb-6 text-3xl font-black">{c.headings.languages}</h2>
+        <p class="text-lg">{c.languages}</p>
+      </div>
+    </div>
+  </Section>
 </BaseLayout>
