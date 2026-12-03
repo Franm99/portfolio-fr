@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { entryLang, entrySlug, getTranslation } from '@/content/helpers';
+import { localePath, useTranslations } from '@/i18n/utils';
+import { langs } from '@/i18n/ui';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft);
+  return entries.map((entry) => ({
+    params: { lang: entryLang(entry.id), slug: entrySlug(entry.id) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const lang = entryLang(entry.id);
+const t = useTranslations(lang);
+const { Content } = await render(entry);
+const alternates: Record<string, string> = {};
+for (const l of langs.filter((l) => l !== lang)) {
+  const tr = await getTranslation('projects', entry, l);
+  alternates[l] = tr ? localePath(l, `projects/${entrySlug(tr.id)}/`) : localePath(l, 'projects/');
+}
+const { title, summary, stack, period, links } = entry.data;
+---
+
+<BaseLayout title={title} description={summary} alternates={alternates}>
+  <article>
+    <header class="mb-8">
+      <h1 class="text-3xl font-bold">{title}</h1>
+      {period && <p class="mt-1 font-mono text-sm text-zinc-500">{period}</p>}
+      <p class="mt-4 text-lg text-zinc-600 dark:text-zinc-400">{summary}</p>
+      {stack.length > 0 && (
+        <p class="mt-4 text-sm"><span class="font-semibold">{t('projects.stack')}:</span> <span class="font-mono">{stack.join(' · ')}</span></p>
+      )}
+      {links.length > 0 && (
+        <ul class="mt-3 flex gap-4 text-sm">{links.map((l) => <li><a href={l.url} class="text-accent underline">{l.label}</a></li>)}</ul>
+      )}
+    </header>
+    <div class="prose prose-zinc max-w-none dark:prose-invert prose-a:text-accent">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

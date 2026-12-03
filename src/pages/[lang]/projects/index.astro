@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { getProjects } from '@/content/helpers';
+import { langStaticPaths, useTranslations } from '@/i18n/utils';
+import type { Lang } from '@/i18n/ui';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const projects = await getProjects(lang);
+const sections = [
+  { key: 'work', title: t('projects.work') },
+  { key: 'side', title: t('projects.side') },
+  { key: 'research', title: t('projects.research') },
+] as const;
+---
+
+<BaseLayout title={t('projects.title')}>
+  <h1 class="mb-10 text-3xl font-bold">{t('projects.title')}</h1>
+  {sections.map(({ key, title }) => {
+    const items = projects.filter((p) => p.data.category === key);
+    return (
+      <section class="mb-12">
+        <h2 class="mb-4 text-xl font-semibold">{title}</h2>
+        {items.length ? (
+          <div class="grid gap-4">{items.map((p) => <ProjectCard project={p} lang={lang} />)}</div>
+        ) : <p class="text-zinc-500">{t('empty.soon')}</p>}
+      </section>
+    );
+  })}
+</BaseLayout>

@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { entrySlug } from '@/content/helpers';
+import { localePath, formatDate, useTranslations } from '@/i18n/utils';
+import type { Lang } from '@/i18n/ui';
+
+interface Props { posts: CollectionEntry<'blog'>[]; lang: Lang }
+const { posts, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+{posts.length === 0 ? (
+  <p class="text-zinc-500">{t('blog.empty')}</p>
+) : (
+  <ul class="space-y-5">
+    {posts.map((post) => (
+      <li>
+        <a href={localePath(lang, `blog/${entrySlug(post.id)}/`)} class="group block">
+          <time datetime={post.data.pubDate.toISOString()} class="font-mono text-xs text-zinc-500">
+            {formatDate(post.data.pubDate, lang)}
+          </time>
+          <h3 class="font-semibold group-hover:text-accent">
+            {post.data.title}
+            {post.data.draft && <span class="ml-2 rounded bg-amber-100 px-1.5 text-xs text-amber-800">draft</span>}
+          </h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400">{post.data.description}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

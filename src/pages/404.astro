@@ -1,0 +1,10 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { localePath } from '@/i18n/utils';
+---
+
+<BaseLayout title="404">
+  <p class="font-mono text-accent">404</p>
+  <h1 class="mt-2 text-3xl font-bold">Página no encontrada · Page not found</h1>
+  <p class="mt-6"><a href={localePath('es')} class="underline">Volver al inicio</a> · <a href={localePath('en')} class="underline">Back to home</a></p>
+</BaseLayout>

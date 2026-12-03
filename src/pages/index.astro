@@ -1,0 +1,25 @@
+---
+// Raíz: redirige al idioma del navegador (ES por defecto). GitHub Pages es estático,
+// así que se hace en cliente con fallback <meta refresh> y enlaces visibles.
+import { localePath } from '@/i18n/utils';
+const es = localePath('es');
+const en = localePath('en');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Francisco Moreno</title>
+    <meta http-equiv="refresh" content={`2;url=${es}`} />
+    <link rel="canonical" href={new URL(es, Astro.site)} />
+    <script is:inline define:vars={{ es, en }}>
+      const prefersEn = !(navigator.languages || [navigator.language]).some((l) => l && l.toLowerCase().startsWith('es'));
+      location.replace(prefersEn ? en : es);
+    </script>
+  </head>
+  <body>
+    <p><a href={es}>Español</a> · <a href={en}>English</a></p>
+  </body>
+</html>

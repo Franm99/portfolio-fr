@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { entrySlug } from '@/content/helpers';
+import { localePath } from '@/i18n/utils';
+import type { Lang } from '@/i18n/ui';
+
+interface Props { project: CollectionEntry<'projects'>; lang: Lang }
+const { project, lang } = Astro.props;
+const { title, summary, stack, period, draft } = project.data;
+---
+
+<article class="rounded-lg border border-zinc-200 p-5 transition hover:border-accent dark:border-zinc-800">
+  <h3 class="font-semibold">
+    <a href={localePath(lang, `projects/${entrySlug(project.id)}/`)} class="hover:text-accent">{title}</a>
+    {draft && <span class="ml-2 rounded bg-amber-100 px-1.5 text-xs text-amber-800">draft</span>}
+  </h3>
+  {period && <p class="font-mono text-xs text-zinc-500">{period}</p>}
+  <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{summary}</p>
+  {stack.length > 0 && (
+    <ul class="mt-3 flex flex-wrap gap-1.5">
+      {stack.map((s) => <li class="rounded bg-zinc-100 px-2 py-0.5 font-mono text-xs dark:bg-zinc-800">{s}</li>)}
+    </ul>
+  )}
+</article>

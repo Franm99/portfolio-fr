@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { langStaticPaths, useTranslations } from '@/i18n/utils';
+import type { Lang } from '@/i18n/ui';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+
+// TODO: rellenar desde el CV (fuente de verdad). Estructura propuesta:
+const sections = {
+  es: ['Experiencia', 'Formación y publicaciones', 'Tecnologías', 'Idiomas', 'Qué busco', 'CV en PDF'],
+  en: ['Experience', 'Education and publications', 'Tech stack', 'Languages', 'What I am looking for', 'CV (PDF)'],
+}[lang];
+---
+
+<BaseLayout title={t('about.title')}>
+  <h1 class="mb-10 text-3xl font-bold">{t('about.title')}</h1>
+  {sections.map((s) => (
+    <section class="mb-8">
+      <h2 class="mb-2 text-xl font-semibold">{s}</h2>
+      <p class="text-zinc-500">{t('empty.soon')}</p>
+    </section>
+  ))}
+</BaseLayout>

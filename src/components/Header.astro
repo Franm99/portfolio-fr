@@ -1,0 +1,54 @@
+---
+import { getLangFromUrl, useTranslations, localePath, switchLangPath } from '@/i18n/utils';
+import { languages, langs, type Lang } from '@/i18n/ui';
+
+interface Props {
+  alternates?: Partial<Record<Lang, string>>;
+}
+const { alternates = {} } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const other = langs.find((l) => l !== lang)!;
+const otherHref = alternates[other] ?? switchLangPath(Astro.url, other);
+
+const nav = [
+  { href: localePath(lang, 'projects/'), label: t('nav.projects') },
+  { href: localePath(lang, 'blog/'), label: t('nav.blog') },
+  { href: localePath(lang, 'about/'), label: t('nav.about') },
+];
+const current = Astro.url.pathname;
+---
+
+<header class="border-b border-zinc-200 dark:border-zinc-800">
+  <nav class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-5 py-4">
+    <a href={localePath(lang)} class="font-mono text-sm font-semibold tracking-tight">
+      <span class="text-accent">~/</span>fran-moreno
+    </a>
+    <ul class="flex items-center gap-5 text-sm">
+      {
+        nav.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              aria-current={current.startsWith(href) ? 'page' : undefined}
+              class="hover:text-accent aria-[current=page]:text-accent"
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a
+          href={otherHref}
+          hreflang={other}
+          lang={other}
+          title={`${t('lang.switch')}: ${languages[other]}`}
+          class="rounded border border-zinc-300 px-2 py-0.5 font-mono text-xs uppercase hover:border-accent dark:border-zinc-700"
+        >
+          {other}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>

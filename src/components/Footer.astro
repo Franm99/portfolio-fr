@@ -1,0 +1,18 @@
+---
+import { SOCIAL, REPO_URL } from '@/site';
+import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+const t = useTranslations(getLangFromUrl(Astro.url));
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-zinc-200 dark:border-zinc-800">
+  <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm text-zinc-500">
+    <p>© {year} Francisco Moreno</p>
+    <ul class="flex flex-wrap gap-4">
+      {SOCIAL.map(({ label, href }) => (
+        <li><a href={href} class="hover:text-accent" rel="me noopener" target={href.startsWith('mailto:') ? undefined : '_blank'}>{label}</a></li>
+      ))}
+      <li><a href={REPO_URL} class="hover:text-accent" target="_blank" rel="noopener">{t('footer.source')}</a></li>
+    </ul>
+  </div>
+</footer>
